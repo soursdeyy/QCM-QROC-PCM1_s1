@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCEM1 ឆមាស១ — កម្រងសំណួរ QCM &amp; QROC</title>
+  <meta name="description" content="Interactive PCEM1 Semester 1 Parasitology quiz with 109 multiple-choice (QCM) questions and 5 written-answer (QROC) questions, instant post-submit grading, topic breakdown, and retake option." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --card-subtle: #f1f5f9;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-fg: #ffffff;
+      --success: #16a34a;
+      --success-bg: #ecfdf3;
+      --success-border: #86efac;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --glass: rgba(246, 248, 251, 0.92);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --card: #131d31;
+        --card-subtle: #1a2640;
+        --card-border: #25334d;
+        --border: #334563;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --placeholder: #64748b;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-fg: #ffffff;
+        --success: #22c55e;
+        --success-bg: rgba(34, 197, 94, 0.14);
+        --success-border: rgba(34, 197, 94, 0.55);
+        --error: #f87171;
+        --error-bg: rgba(239, 68, 68, 0.13);
+        --error-border: rgba(248, 113, 113, 0.5);
+        --warning: #f59e0b;
+        --warning-bg: rgba(245, 158, 11, 0.15);
+        --glass: rgba(11, 18, 32, 0.9);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --card: #131d31;
+      --card-subtle: #1a2640;
+      --card-border: #25334d;
+      --border: #334563;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-fg: #ffffff;
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.55);
+      --error: #f87171;
+      --error-bg: rgba(239, 68, 68, 0.13);
+      --error-border: rgba(248, 113, 113, 0.5);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --glass: rgba(11, 18, 32, 0.9);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: "Noto Sans Khmer", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .header-inner {
+      padding: 12px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 200ms ease, background-color 200ms ease;
+    }
+
+    .topic-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .topic-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topic-bar.is-open {
+      display: flex;
+    }
+
+    .topic-pill {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .topic-pill:hover {
+      color: var(--fg);
+      border-color: var(--primary);
+    }
+
+    .topic-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    /* Main */
+    main {
+      padding: 18px 0 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .intro-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-banner strong {
+      color: var(--fg);
+    }
+
+    .intro-banner svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--primary);
+    }
+
+    .intro-banner p {
+      margin: 0;
+    }
+
+    /* Validation banner */
+    .validation-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--warning);
+      background: var(--warning-bg);
+      color: var(--fg);
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .link-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* Results Card */
+    .results-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .results-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .results-score-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+    }
+
+    .ring-box svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-meta h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .results-meta p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .results-meta strong {
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-note {
+      font-size: 0.76rem !important;
+      margin-top: 6px !important;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .badge-neutral {
+      background: var(--card-subtle);
+      color: var(--muted);
+    }
+
+    .badge-primary {
+      background: rgba(37, 99, 235, 0.13);
+      color: var(--primary);
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .badge-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .breakdown-section {
+      border-top: 1px solid var(--card-border);
+      padding-top: 14px;
+    }
+
+    .breakdown-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .topic-stat-card {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topic-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .topic-stat-name {
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .topic-stat-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .review-filters {
+      border-top: 1px solid var(--card-border);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .review-filter-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .review-filter-btn:hover {
+      color: var(--fg);
+      border-color: var(--primary);
+    }
+
+    .review-filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, opacity 140ms ease, transform 80ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    /* Section divider */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0 4px;
+      border-bottom: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .section-heading span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 128px;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .q-card.is-warn {
+      border-color: var(--warning);
+    }
+
+    .q-card.is-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .q-card.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    @keyframes pulse-warn {
+      0%, 100% { box-shadow: 0 0 0 0 transparent; }
+      50% { box-shadow: 0 0 0 3px var(--warning); }
+    }
+
+    .q-card.pulse-warn {
+      animation: pulse-warn 0.8s ease 2;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .q-topic {
+      font-size: 0.75rem;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.72;
+      word-break: break-word;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 130ms ease, border-color 130ms ease, transform 70ms ease;
+    }
+
+    .opt-label:not(.is-locked):hover {
+      border-color: var(--primary);
+    }
+
+    .opt-label:not(.is-locked):active {
+      transform: scale(0.996);
+    }
+
+    .opt-label.is-selected {
+      background: rgba(37, 99, 235, 0.1);
+      border-color: var(--primary);
+    }
+
+    .opt-label.is-locked {
+      cursor: default;
+    }
+
+    .opt-label.is-right {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .opt-label.is-picked-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .opt-label.is-dim {
+      opacity: 0.72;
+      color: var(--muted);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .opt-circle {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .opt-label.is-selected .opt-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-label.is-right .opt-circle {
+      background: var(--success);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .opt-label.is-picked-wrong .opt-circle {
+      background: var(--error);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .opt-text {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.68;
+      word-break: break-word;
+    }
+
+    .opt-mark {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .qroc-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    textarea.qroc-input {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .qroc-input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .qroc-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    .qroc-input:disabled {
+      opacity: 0.9;
+      cursor: default;
+    }
+
+    .qroc-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      border: 1px solid var(--success-border);
+      background: var(--success-bg);
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feedback-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--success);
+    }
+
+    .feedback-list {
+      margin: 0;
+      padding-left: 18px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feedback-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .note-box {
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .override-row {
+      border-top: 1px solid var(--card-border);
+      padding-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Bottom summary card */
+    .bottom-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .bottom-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .bottom-card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sticky footer */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background-color: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .footer-inner {
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .footer-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .desktop-only {
+      display: none;
+    }
+
+    .mobile-only {
+      display: inline-flex;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .brand h1 {
+        font-size: 1.15rem;
+      }
+
+      .topic-bar {
+        display: flex;
+        flex-wrap: wrap;
+        overflow: visible;
+      }
+
+      .mobile-only {
+        display: none !important;
+      }
+
+      .desktop-only.is-visible {
+        display: inline-flex;
+      }
+
+      .q-card {
+        padding: 20px;
+      }
+
+      .results-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .breakdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bottom-card {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>PCEM1 ឆមាស១ — QCM &amp; QROC</h1>
+          <p>109 Multiple-Choice (QCM) + 5 Written (QROC) · 114 questions</p>
+        </div>
+        <div class="header-actions">
+          <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="Toggle dark mode" title="Toggle light/dark mode">
+            <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button id="toggle-filters-btn" type="button" class="icon-btn mobile-only" aria-expanded="false" aria-controls="topic-bar">
+            Topics
+          </button>
+          <span id="header-counter" class="counter-pill">0 / 114</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <nav id="topic-bar" class="topic-bar" aria-label="Quiz topics"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="intro-banner" class="intro-banner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <p>
+        Choose one option for each of the <strong>109 QCM questions</strong> and type your own answer for the <strong>5 written QROC questions (Q113–Q117)</strong>. All answers stay hidden until you complete all 114 questions and click <strong>Submit</strong>.
+      </p>
+    </div>
+
+    <section id="results-section" class="results-card hidden" aria-live="polite">
+      <div class="results-top">
+        <div class="results-score-wrap">
+          <div class="ring-box">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--card-border)" stroke-width="10" />
+              <circle id="score-ring" cx="50" cy="50" r="42" fill="none" stroke="var(--success)" stroke-width="10" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition: stroke-dashoffset 600ms ease, stroke 300ms ease;" />
+            </svg>
+            <div class="ring-center" id="score-pct">0%</div>
+          </div>
+          <div class="results-meta">
+            <h2>Quiz Results</h2>
+            <p>Final score: <strong id="score-fraction">0 / 114</strong></p>
+            <div class="chips-row">
+              <span id="stat-correct" class="badge badge-success">✓ 0 Correct</span>
+              <span id="stat-wrong" class="badge badge-error">✕ 0 Wrong</span>
+            </div>
+            <p class="results-note">Written QROC items (Q114–Q117) are auto-checked by key points; you can adjust their mark below.</p>
+          </div>
+        </div>
+        <button id="retake-top-btn" type="button" class="btn btn-primary">
+          ↻ Retake Quiz
+        </button>
+      </div>
+
+      <div class="breakdown-section">
+        <div class="breakdown-title">Score by Topic</div>
+        <div id="topic-breakdown" class="breakdown-grid"></div>
+      </div>
+
+      <div class="review-filters">
+        <span>Show:</span>
+        <button data-review-filter="all" type="button" class="review-filter-btn"></button>
+        <button data-review-filter="wrong" type="button" class="review-filter-btn"></button>
+        <button data-review-filter="correct" type="button" class="review-filter-btn"></button>
+      </div>
+    </section>
+
+    <div id="validation-banner" class="validation-banner hidden" role="alert">
+      <span id="validation-text"></span>
+      <button id="jump-missing-banner-btn" type="button" class="link-btn">Go to question</button>
+    </div>
+
+    <div id="questions-list" class="questions-list"></div>
+
+    <div id="bottom-card" class="bottom-card">
+      <div>
+        <div id="bottom-title" class="bottom-card-title">Finished answering?</div>
+        <div id="bottom-subtitle" class="bottom-card-sub">Answer all 114 questions to unlock grading.</div>
+      </div>
+      <div>
+        <button id="submit-bottom-btn" type="button" class="btn btn-primary">Submit Quiz</button>
+        <button id="retake-bottom-btn" type="button" class="btn btn-primary hidden">↻ Retake Quiz</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sticky-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span id="footer-status" class="footer-status">0 / 114 answered</span>
+        <button id="jump-unanswered-btn" type="button" class="btn btn-secondary btn-sm desktop-only is-visible">Next unanswered</button>
+      </div>
+      <div class="footer-right">
+        <button id="jump-unanswered-mobile-btn" type="button" class="btn btn-secondary btn-sm mobile-only">Next</button>
+        <button id="submit-footer-btn" type="button" class="btn btn-primary btn-sm">Submit</button>
+        <button id="retake-footer-btn" type="button" class="btn btn-primary btn-sm hidden">↻ Retake Quiz</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const QUESTIONS = [{"id":1,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើមេរោគណាដែលជាបុព្វករនៃជំងឺគ្រុនចាញ់?","options":[{"label":"A","text":"*Plasmodium falciparum*"},{"label":"B","text":"*Dengue virus*"},{"label":"C","text":"*Mycobacterium tuberculosis*"},{"label":"D","text":"*Escherichia coli*"}],"answer":0,"type":"mcq"},{"id":2,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើវិធីចម្បងដែលមេរោគគ្រុនចាញ់ឆ្លងមកមនុស្សគឺដោយរបៀបណា?","options":[{"label":"A","text":"ការហូបអាហារមិនស្អាត"},{"label":"B","text":"ការខាំរបស់មូស *Anopheles*"},{"label":"C","text":"ការប៉ះពាល់ជាមួយឈាមដែលមានមេរោគ"},{"label":"D","text":"ការប្រើប្រាស់ទឹកមិនស្អាត"}],"answer":1,"type":"mcq"},{"id":3,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើប្រភេទមេរោគគ្រុនចាញ់ណាខ្លះដែលអាចបណ្តាលឱ្យមានគ្រុនចាញ់ធ្ងន់ធ្ងរ?","options":[{"label":"A","text":"*Plasmodium vivax*"},{"label":"B","text":"*Plasmodium ovale*"},{"label":"C","text":"*Plasmodium falciparum*"},{"label":"D","text":"*Plasmodium malariac*"}],"answer":2,"type":"mcq"},{"id":4,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជារោគសញ្ញាធម្មតានៃជំងឺគ្រុនចាញ់?","options":[{"label":"A","text":"ក្តៅខ្លួន និងញាក់"},{"label":"B","text":"ឈឺក្បាល និងក្តៅខ្លួន"},{"label":"C","text":"ក្អួត និងរាគ"},{"label":"D","text":"គ្រប់ចម្លើយខាងលើត្រឹមត្រូវ"}],"answer":3,"type":"mcq"},{"id":5,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើវិធីការពារប្រឆាំងជំងឺគ្រុនចាញ់មានអ្វីខ្លះ?","options":[{"label":"A","text":"ការប្រើប្រាស់មុងដែលមានសារធាតុ DEET"},{"label":"B","text":"ដាក់អន្ទាក់កំចាត់មូស (ដូចជាអំពូលភ្លើងឆក់. ថ្នាំបាញ់កំចាត់មូស……)"},{"label":"C","text":"ព្យាបាលដោយថ្នាំបង្ការ"},{"label":"D","text":"គ្រប់ចម្លើយខាងលើត្រឹមត្រូវ"}],"answer":3,"type":"mcq"},{"id":6,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើជំងឺគ្រុនចាញ់អាចបណ្តាលឱ្យមានអ្វីខ្លះប្រសិនបើមិនព្យាបាលទាន់ពេល?","options":[{"label":"A","text":"អាចបណ្តាលឱ្យស្លាប់"},{"label":"B","text":"បែកគ្រាប់ឈាមខ្លាំងប៉ះពាល់ដល់តំរង់នោម"},{"label":"C","text":"បញ្ហាប្រព័ន្ធប្រសាទ"},{"label":"D","text":"គ្រប់ចម្លើយខាងលើ"}],"answer":3,"type":"mcq"},{"id":7,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើប្រភេទ *Plasmodium* ណាដែលគ្រោះថ្នាក់ជាងគេនិងបណ្តាលឱ្យមានគ្រុនចាញ់ធ្ងន់ធ្ងរ?","options":[{"label":"A","text":"*P. vivax*"},{"label":"B","text":"*P. ovale*"},{"label":"C","text":"*P. malariae*"},{"label":"D","text":"*P. falciparum*"}],"answer":3,"type":"mcq"},{"id":8,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើវិធីចម្បងដែលគ្រុនចាញ់ឆ្លងពីមនុស្សម្នាក់ទៅមនុស្សម្នាក់ទៀតគឺដោយរបស់អ្វី?","options":[{"label":"A","text":"ដោយសារអាកាសធាតុ"},{"label":"B","text":"ដោយសារទឹក"},{"label":"C","text":"ដោយសារសត្វរុយ"},{"label":"D","text":"ដោយសារមូសអាណូហ្វេលែស (*Anopheles*)"}],"answer":3,"type":"mcq"},{"id":9,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជារង្វង់ជីវិត (life cycle) របស់ *Plasmodium* ក្នុងមនុស្ស?","options":[{"label":"A","text":"តែនៅក្នុងថ្លើម"},{"label":"B","text":"តែនៅក្នុងឈាម"},{"label":"C","text":"ទាំងថ្លើម និងឈាម"},{"label":"D","text":"តែនៅក្នុងខួរឆ្អឹង"}],"answer":2,"type":"mcq"},{"id":10,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាអត្តសញ្ញាណរបស់អ្នកជំងឺគ្រុនចាញ់?","options":[{"label":"A","text":"ក្តៅខ្លួនខ្លាំង ញាក់រង្គៀល"},{"label":"B","text":"ឈឺក្បាល ក្អួត និងរងាញាក់"},{"label":"C","text":"ក្តៅខ្លួនជាបណ្តោះអាសន្ន និងញាក់រង្គៀល"},{"label":"D","text":"រាល់ចម្លើយខាងលើ"}],"answer":3,"type":"mcq"},{"id":11,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាវិធីពិតប្រាកដបំផុតក្នុងការរកឃើញជំងឺគ្រុនចាញ់?","options":[{"label":"A","text":"ការពិនិត្យរាងកាយ"},{"label":"B","text":"ការពិនិត្យឈាមក្រោមមីក្រូទស្សន៍ (Blood smear)"},{"label":"C","text":"ការធ្វើ X-ray"},{"label":"D","text":"ការពិនិត្យទឹកនោម"}],"answer":1,"type":"mcq"},{"id":12,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើថ្នាំណាដែលជាថ្នាំប្រឆាំងគ្រុនចាញ់ដ៏ពេញនិយម?","options":[{"label":"A","text":"អាស៊ីតាមីនូហ្វែន (Acetaminophen)"},{"label":"B","text":"អាតេមីស៊ីនីន (Artemisinin)"},{"label":"C","text":"អាមុកស៊ីកស៊ីលីន (Amoxicillin)"},{"label":"D","text":"អាស្ព៊រីន (Aspirin)"}],"answer":1,"type":"mcq"},{"id":13,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាវិធីបង្ការគ្រុនចាញ់ដ៏មានប្រសិទ្ធភាពបំផុត?","options":[{"label":"A","text":"ការញ៉ាំអាហារបរិសុទ្ធ"},{"label":"B","text":"ការប្រើប្រាស់មុងដែលមានសារធាតុ DEET"},{"label":"C","text":"ការស្លៀកពាក់ខោអាវវែង"},{"label":"D","text":"ទាំងខ និង គ"}],"answer":3,"type":"mcq"},{"id":14,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើគ្រុនចាញ់អាចបណ្តាលឱ្យមានអ្វីខ្លះប្រសិនបើមិនព្យាបាល?","options":[{"label":"A","text":"អាចបណ្តាលឲ្យស្លាប់"},{"label":"B","text":"អាចបណ្តាលឱ្យមានជំងឺអាសន្នខួរក្បាល"},{"label":"C","text":"អាចបណ្តាលឱ្យមានជំងឺធ្ងន់ធ្ងរផ្សេងៗ"},{"label":"D","text":"រាល់ចម្លើយខាងលើ"}],"answer":3,"type":"mcq"},{"id":15,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាអត្ថន័យរបស់ពាក្យ \"គ្រុនចាញ់\"?","options":[{"label":"A","text":"ជំងឺដែលបណ្តាលមកពីខ្យល់អាកាស"},{"label":"B","text":"ជំងឺដែលបណ្តាលមកពីប៉ារ៉ាស៊ីត ក្នុងក្រុមProtozoaire គឺមូស Anopheles"},{"label":"C","text":"ជំងឺដែលបណ្តាលមកពីបាក់តេរី"},{"label":"D","text":"ជំងឺដែលបណ្តាលមកពីវីរុស"}],"answer":1,"type":"mcq"},{"id":16,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាការព្យាបាលដំបូងសម្រាប់គ្រុនចាញ់?","options":[{"label":"A","text":"ការប្រើអង់ទីប៊ីយូទិក"},{"label":"B","text":"ការប្រើអង់ទីវីរុស"},{"label":"C","text":"ការប្រើថ្នាំប្រឆាំងជំងឺគ្រុនចាញ់"},{"label":"D","text":"ការប្រើអាស៊ីតាមីនហ្វែន"}],"answer":2,"type":"mcq"},{"id":17,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើគ្រុនចាញ់អាចឆ្លងពីមនុស្សម្នាក់ទៅមនុស្សម្នាក់ទៀតតាមរយៈអ្វី?","options":[{"label":"A","text":"ការប៉ះពាល់ជាមួយឈាមតាមរយ:មូសខាំ( Anopheles)"},{"label":"B","text":"ការស្លៀកពាក់រួមគ្នា"},{"label":"C","text":"ការហួតហែង"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":0,"type":"mcq"},{"id":18,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាកត្តាប្រឈមសំខាន់សម្រាប់ការឆ្លងគ្រុនចាញ់?","options":[{"label":"A","text":"រស់នៅក្នុងតំបន់ក្តៅ"},{"label":"B","text":"រស់នៅក្បែរទឹកដក់"},{"label":"C","text":"មិនប្រើវ៉ាក់សាំង"},{"label":"D","text":"ទាំង ក និង ខ"}],"answer":3,"type":"mcq"},{"id":19,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាវ៉ាក់សាំងដែលត្រូវបានអនុម័តសម្រាប់ការបង្ការគ្រុនចាញ់?","options":[{"label":"A","text":"RTS,S/AS01 (Mosquirix)"},{"label":"B","text":"BCG"},{"label":"C","text":"MMR"},{"label":"D","text":"HPV"}],"answer":0,"type":"mcq"},{"id":20,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជារយៈពេលដែលអាចឆ្លងគ្រុនចាញ់បន្ទាប់ពីខាំដោយមូសឆ្លង?","options":[{"label":"A","text":"1-2 ថ្ងៃ"},{"label":"B","text":"7-30 ថ្ងៃ"},{"label":"C","text":"2-3 ខែ"},{"label":"D","text":"6-12 ខែ"}],"answer":1,"type":"mcq"},{"id":21,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាអាយុដែលមានហានិភ័យខ្ពស់បំផុតក្នុងការឆ្លងគ្រុនចាញ់?","options":[{"label":"A","text":"មនុស្សចាស់"},{"label":"B","text":"កុមារអាយុក្រោម 5 ឆ្នាំ"},{"label":"C","text":"យុវវ័យ"},{"label":"D","text":"មានហានិភ័យស្មើគ្នា"}],"answer":1,"type":"mcq"},{"id":22,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាការព្យាបាលដោយគ្មានថ្នាំសម្រាប់គ្រុនចាញ់?","options":[{"label":"A","text":"ការផឹកទឹកច្រើន"},{"label":"B","text":"ការសម្រាកគ្រប់គ្រាន់"},{"label":"C","text":"ការប្រើប្រាស់ថ្នាំស្ករតិច"},{"label":"D","text":"មិនមានចម្លើយត្រឹមត្រូវ"}],"answer":3,"type":"mcq"},{"id":23,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាភាពខុសគ្នារវាងគ្រុនចាញ់ និងគ្រុនធម្មតា?","options":[{"label":"A","text":"គ្រុនចាញ់មានរយៈពេលវែងជាង"},{"label":"B","text":"គ្រុនចាញ់បណ្តាលឱ្យមានញាក់រង្គៀល"},{"label":"C","text":"គ្រុនចាញ់បណ្តាលមកពីមូស"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":24,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាការប្រុងប្រយ័ត្នសំខាន់បំផុតនៅពេលធ្វើដំណើរទៅតំបន់មានគ្រុនចាញ់?","options":[{"label":"A","text":"ជៀសវាងការខាំដោយមូស"},{"label":"B","text":"យកថ្នាំបង្ការគ្រុនចាញ់មកជាមួយ"},{"label":"C","text":"ពិគ្រោះជាមួយគ្រូពេទ្យមុនធ្វើដំណើរ"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":25,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើភ្នាក់ងារបង្ករោគគ្រុនចាញ់ចូលក្នុងរាងកាយមនុស្សតាមរយៈអ្វី?","options":[{"label":"A","text":"ការចូលតាមផ្លូវដង្ហើម"},{"label":"B","text":"ការខាំរបស់មូសអាណូហ្វែលែស Anopheles"},{"label":"C","text":"ការប៉ះពាល់ជាមួយឈាមដែលមានរោគ"},{"label":"D","text":"ការញ៉ាំអាហារមិនស្អាត"}],"answer":1,"type":"mcq"},{"id":26,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើភ្នាក់ងារបង្ករោគគ្រុនចាញ់វិវត្តន៍ក្នុងរាងកាយមនុស្សនៅត្រង់ណា?","options":[{"label":"A","text":"តែនៅក្នុងឈាម"},{"label":"B","text":"តែនៅក្នុងថ្លើម"},{"label":"C","text":"ទាំងនៅក្នុងថ្លើម និងឈាម"},{"label":"D","text":"តែនៅក្នុងខួរក្បាល"}],"answer":2,"type":"mcq"},{"id":27,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាដំណាក់កាលរបស់ *Plasmodium* ដែលបណ្តាលឱ្យមានរោគសញ្ញាគ្រុនចាញ់?","options":[{"label":"A","text":"ដំណាក់កាលស្ពោរ៉ូស៊ីត (Sporozoite)"},{"label":"B","text":"ដំណាក់កាលមេរ៉ូហ៊ូស៊ីត (Merozoite)"},{"label":"C","text":"ដំណាក់កាលហ្គាម៉ែតុកស៊ីត (Gametocyte)"},{"label":"D","text":"ដំណាក់កាលអូវស៊ីត (Oocyst)"}],"answer":1,"type":"mcq"},{"id":28,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជារយៈពេលដែលភ្នាក់ងារបង្ករោគគ្រុនចាញ់អាចរស់នៅក្នុងរាងកាយមនុស្សដោយមិនបង្ករោគសញ្ញា?","options":[{"label":"A","text":"១-២ ថ្ងៃ"},{"label":"B","text":"១-២ សប្តាហ៍"},{"label":"C","text":"ខ្លះអាចរស់បានជាច្រើនខែ ឬឆ្នាំ"},{"label":"D","text":"មិនអាចរស់បានដោយគ្មានរោគសញ្ញា"}],"answer":2,"type":"mcq"},{"id":29,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាវិធីដែលភ្នាក់ងារបង្ករោគគ្រុនចាញ់ឆ្លងពីមនុស្សម្នាក់ទៅមនុស្សម្នាក់ទៀត?","options":[{"label":"A","text":"តាមរយៈខ្យល់"},{"label":"B","text":"តាមរយៈការខាំរបស់មូសអាណូហ្វេលែស (Anopheles)"},{"label":"C","text":"តាមរយៈទឹក"},{"label":"D","text":"តាមរយៈការប៉ះពាល់ផ្ទាល់"}],"answer":1,"type":"mcq"},{"id":30,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាដំណាក់កាលរបស់ *Plasmodium* ដែលត្រូវបានចាប់ផ្តើមនៅពេលមូសខាំមនុស្សដែលមានរោគ?","options":[{"label":"A","text":"ដំណាក់កាលស្ពោរ៉ូហ៊ូអ៊ិត (Sporozoite)"},{"label":"B","text":"ដំណាក់កាលមេរ៉ូហ៊ូអ៊ិត (Merozoite)"},{"label":"C","text":"ដំណាក់កាលហ្គាម៉ែតុកស៊ីត (Gametocyte)"},{"label":"D","text":"ដំណាក់កាលអូវស៊ីត (Oocyst)"}],"answer":0,"type":"mcq"},{"id":31,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាប្រភេទ *Plasmodium* ដែលអាចបណ្តាលឱ្យមានគ្រុនចាញ់ឡើងវិញបន្ទាប់ពីព្យាបាល?","options":[{"label":"A","text":"*P. falciparum*"},{"label":"B","text":"*P. vivax* និង *P. ovale*"},{"label":"C","text":"*P. malariae*"},{"label":"D","text":"*P. knowlesi*"}],"answer":1,"type":"mcq"},{"id":32,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាដំណាក់កាលរបស់ *Plasmodium* ដែលអាចឆ្លងពីមនុស្សទៅមូស?","options":[{"label":"A","text":"ស្ពោរ៉ូស៊ីត (Sporozoite)"},{"label":"B","text":"មេរ៉ូស៊ីត (Merozoite)"},{"label":"C","text":"ហ្គាម៉ែតុកស៊ីត (Gametocyte)"},{"label":"D","text":"ត្រូហ្វូហ៊ូអ៊ិត (Trophozoite)"}],"answer":2,"type":"mcq"},{"id":33,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាកត្តាសំខាន់ដែលធ្វើឱ្យភ្នាក់ងារបង្ករោគគ្រុនចាញ់អាចឆ្លងបានយ៉ាងងាយ?","options":[{"label":"A","text":"ការរស់នៅក្នុងតំបន់ក្តៅសើម"},{"label":"B","text":"វត្តមានមូសអាណូហ្វេលែស Anopheles"},{"label":"C","text":"ការមិនប្រើវិធីបង្ការ"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":34,"topic":"គ្រុនចាញ់ (Plasmodium)","question":"តើអ្វីជាវិធីប្រសើរបំផុតក្នុងការកាត់បន្ថយការឆ្លងភ្នាក់ងារបង្ករោគគ្រុនចាញ់?","options":[{"label":"A","text":"ការប្រើប្រាស់មុងមូសដែលមានសារធាតុ DEET"},{"label":"B","text":"ការប្រើគ្រឿងផ្សំផ្សេងៗសម្រាប់ដេញមូស"},{"label":"C","text":"ការលុបបំបាត់ទីជម្រកមូស"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":42,"topic":"Trichomonas vaginalis","question":"តើ *Trichomonas vaginalis* មានរាងបែបណា នៅពេលសង្កេតតាមមីក្រូស្កុប?","options":[{"label":"A","text":"រាងជារង្វង់ (coccus)"},{"label":"B","text":"រាងជាកូនប៉ោង (pear-shaped) មាន flagella"},{"label":"C","text":"រាងជាប្រអប់ (rod-shaped)"},{"label":"D","text":"រាងមិនកំណត់ (amoeboid)"}],"answer":1,"type":"mcq"},{"id":43,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis វាបែងចែកដោយរបៀបណា?","options":[{"label":"A","text":"បំបែកកោសិកា (binary fission)"},{"label":"B","text":"បង្កើតស៊្វ័រ (spore formation)"},{"label":"C","text":"បំបែកច្រើនដង (multiple fission)"},{"label":"D","text":"តាមរយៈវីរុស (budding)"}],"answer":0,"type":"mcq"},{"id":44,"topic":"Trichomonas vaginalis","question":"តើអ្វីជាកត្តាហានិភ័យសំខាន់នៃការឆ្លងTrichomonas vaginalis?","options":[{"label":"A","text":"អាយុក្រោម ១២ ឆ្នាំ"},{"label":"B","text":"មានគូស្នេហ៍ច្រើន ឬមិនបានប្រើស្រោមការពារ"},{"label":"C","text":"ការប្រើប្រាស់បង្គន់សាធារណៈ"},{"label":"D","text":"ការហូបអាហារមិនប្រៃ"}],"answer":1,"type":"mcq"},{"id":45,"topic":"Trichomonas vaginalis","question":"តើTrichomonas vaginalis មានរោគសញ្ញាចំពោះស្ត្រីអាចរួមមានអ្វីខ្លះ?","options":[{"label":"A","text":"រមាស់ឬឈឺចាប់នៅប្រដាប់ភេទ"},{"label":"B","text":"ក្តៅខ្លួនខ្ពស់"},{"label":"C","text":"ឈឺចាប់នៅតាមម្រាមដៃ"},{"label":"D","text":"បាត់បង់ការមើលឃើញ"}],"answer":0,"type":"mcq"},{"id":46,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis ការព្យាបាលដោយ Metronidazole ត្រូវជៀសវាងអ្វី?","options":[{"label":"A","text":"ការហូបអាហារមានជាតិខ្លាញ់"},{"label":"B","text":"ការផឹកអាល់កុល"},{"label":"C","text":"ការហាត់ប្រាណខ្លាំង"},{"label":"D","text":"ការប៉ះពាល់ពន្លឺព្រះអាទិត្យ"}],"answer":1,"note":"អាល់កុលអាចបណ្តាលឲ្យមានផលគ្រោះថ្នាក់នៃថ្នាំ","type":"mcq"},{"id":47,"topic":"Trichomonas vaginalis","question":"តើអាចរកឃើញ *Trichomonas vaginalis* ក្នុងសំណាកអ្វី?","options":[{"label":"A","text":"ទឹកមាត់"},{"label":"B","text":"ទឹកនោម"},{"label":"C","text":"សំណាកពីអង្គភេទ (vaginal / urethral secretions)"},{"label":"D","text":"ឈាម"}],"answer":2,"type":"mcq"},{"id":48,"topic":"Trichomonas vaginalis","question":"តើជំងឺ Trichomonas vaginalis នេះអាចបណ្តាលឲ្យមានអ្វីខ្លះក្នុងស្ត្រីមានផ្ទៃពោះ?","options":[{"label":"A","text":"កើតមុនកាលកំណត់ (preterm delivery)"},{"label":"B","text":"កូនមានទម្ងន់លើស"},{"label":"C","text":"កូនឆ្លាតជាងធម្មតា"},{"label":"D","text":"គ្មានផលប៉ះពាល់"}],"answer":0,"type":"mcq"},{"id":49,"topic":"Trichomonas vaginalis","question":"តើការឆ្លង Trichomonas vaginalis អាចកើតឡើងដោយរបៀបណាខ្លះទៀត?","options":[{"label":"A","text":"ការប៉ះពាល់អាហារដែលមានប៉ារ៉ាស៊ីត"},{"label":"B","text":"ការប្រើឧបករណ៍សម្ភារៈវេជ្ជសាស្ត្រដែលមិនស្អាតក្នុងការពិនិត្យ"},{"label":"C","text":"ការប៉ះទឹកនោមរបស់អ្នកជំងឺ"},{"label":"D","text":"ការដកដង្ហើមខ្យល់ដែលមានប៉ារ៉ាស៊ីត"}],"answer":1,"note":"ឧ. ក្នុងការពិនិត្យស្ត្រី ឬប្រើឧបករណ៍ចែករំលែក","type":"mcq"},{"id":50,"topic":"Trichomonas vaginalis","question":"តើមេរោគដែលបង្ក*Trichomonas vaginalis* ជាប្រភេទអ្វី?","options":[{"label":"A","text":"បាក់តេរី"},{"label":"B","text":"វីរុស"},{"label":"C","text":"ប៉ារ៉ាស៊ីតធាតុដើម (protozoan)"},{"label":"D","text":"ផ្សិត"}],"answer":2,"type":"mcq"},{"id":51,"topic":"Trichomonas vaginalis","question":"តើ *Trichomonas vaginalis* រស់នៅត្រង់ណាក្នុងរាងកាយមនុស្ស?","options":[{"label":"A","text":"ឈាម"},{"label":"B","text":"ប្រព័ន្ធផ្លូវភេទ"},{"label":"C","text":"ក្រពះ"},{"label":"D","text":"សួត"}],"answer":1,"type":"mcq"},{"id":52,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis វាឆ្លងតាមរយៈអ្វី?","options":[{"label":"A","text":"តាមរយ:ខ្យល់"},{"label":"B","text":"តាមរយ:ការរួមភេទ"},{"label":"C","text":"តាមរយ:អាហារមិនស្អាត"},{"label":"D","text":"តាមរយ:សត្វល្អិតខាំ"}],"answer":1,"type":"mcq"},{"id":53,"topic":"Trichomonas vaginalis","question":"តើTrichomonas vaginalis មានរោគសញ្ញាអ្វីជាទូទៅចំពោះស្ត្រី?","options":[{"label":"A","text":"ធ្លាក់ស និងរមាស់ក្នុងប្រដាប់ភេទ"},{"label":"B","text":"ក្តៅខ្លួន"},{"label":"C","text":"ឈឺក្បាល"},{"label":"D","text":"អស់កំលាំងហូរឈាមខ្លាំង"}],"answer":0,"type":"mcq"},{"id":54,"topic":"Trichomonas vaginalis","question":"បុរសដែលមានជំងឺបង្កដោយមេរោគTrichomonasនេះភាគច្រើនមានសញ្ញាអ្វី?","options":[{"label":"A","text":"រោគសញ្ញាច្បាស់"},{"label":"B","text":"មិនសូវមានរោគសញ្ញា (asymptomatic)"},{"label":"C","text":"ហើមសរសៃឈាម"},{"label":"D","text":"ហូរឈាមពីច្រមុះ"}],"answer":1,"type":"mcq"},{"id":55,"topic":"Trichomonas vaginalis","question":"Trichomonas vaginalis តើអ្វីជាវិធីធ្វើរោគវិនិច្ឆ័យដ៏ទៃ?","options":[{"label":"A","text":"ការពិនិត្យឈាម"},{"label":"B","text":"Wet mount microscopy (មីក្រូទស្សន៍)"},{"label":"C","text":"X-ray"},{"label":"D","text":"Ultrasound"}],"answer":1,"type":"mcq"},{"id":56,"topic":"Trichomonas vaginalis","question":"តើថ្នាំអ្វីដែលព្យាបាល *Trichomonas vaginalis*?","options":[{"label":"A","text":"Penicillin"},{"label":"B","text":"Metronidazole"},{"label":"C","text":"Paracetamol"},{"label":"D","text":"Ibuprofen"}],"answer":1,"type":"mcq"},{"id":57,"topic":"Trichomonas vaginalis","question":"តើជំងឺ Trichomonas vaginalis នេះប៉ះពាល់ដល់ស្ត្រីច្រើនជាងបុរសមែនទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"},{"label":"C","text":"ស្មើគ្នា"},{"label":"D","text":"មិនដឹង"}],"answer":0,"type":"mcq"},{"id":58,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis នេះ អ្វីជាការព្យាបាលសម្រាប់គូស្នេហ៍?","options":[{"label":"A","text":"ព្យាបាលតែម្ខាង"},{"label":"B","text":"ព្យាបាលទាំងពីរនាក់"},{"label":"C","text":"មិនចាំបាច់ព្យាបាល"},{"label":"D","text":"ព្យាបាលតែនៅពេលមានរោគសញ្ញា"}],"answer":1,"type":"mcq"},{"id":59,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចឆ្លងដោយការប៉ះពាល់ទឹកមាត់មែនទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"},{"label":"C","text":"មានតែនៅពេលមានរបួស"},{"label":"D","text":"មិនដឹង"}],"answer":1,"type":"mcq"},{"id":60,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អ្វីជាអានុភាពបើមិនព្យាបាល?","options":[{"label":"A","text":"បង្កើនហានិភ័យខ្ពស់នៃការឆ្លង HIV"},{"label":"B","text":"គ្មានផលប៉ះពាល់"},{"label":"C","text":"ធ្វើឲ្យសុខភាពល្អ ព្រោះគ្មានផលប៉ះពាល់ដោយការប្រើថ្នាំ"},{"label":"D","text":"ជាដោយខ្លួនឯងបាន"}],"answer":0,"type":"mcq"},{"id":61,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចព្យាបាលដោយថ្នាំអង់ទីប៊ីយូទិកធម្មតាមែនទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"},{"label":"C","text":"មានតែក្នុងករណីធ្ងន់"},{"label":"D","text":"មិនដឹង"}],"answer":1,"type":"mcq"},{"id":62,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចឆ្លងពីការប្រើប្រាស់បង្គន់រួមមែនទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"},{"label":"C","text":"មានតែនៅកន្លែងសំណើម"},{"label":"D","text":"មិនដឹង"}],"answer":1,"type":"mcq"},{"id":63,"topic":"Trichomonas vaginalis","question":"Trichomonas តើអ្វីជារោគសញ្ញាទូទៅចំពោះបុរស?","options":[{"label":"A","text":"ហូរទឹកពីអង្គភេទ"},{"label":"B","text":"ឈឺចាប់ពេលប៉ះពាល់"},{"label":"C","text":"ខ្សោយការហូរឈាម"},{"label":"D","text":"គ្មានរោគសញ្ញាច្បាស់លាស់"}],"answer":3,"type":"mcq"},{"id":64,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចព្យាបាលដោយថ្នាំអ្វីបានទៀតក្រៅពី Metronidazole?","options":[{"label":"A","text":"Tinidazole"},{"label":"B","text":"Amoxicillin"},{"label":"C","text":"Ciprofloxacin"},{"label":"D","text":"Doxycycline"}],"answer":0,"type":"mcq"},{"id":65,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចឆ្លងពីការប៉ះទឹកឈាមមែនទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"},{"label":"C","text":"មានតែនៅពេលមានរបួស"},{"label":"D","text":"មិនដឹង"}],"answer":1,"type":"mcq"},{"id":66,"topic":"Trichomonas vaginalis","question":"តើ Trichomonas vaginalis អាចការពារដោយវិធីណា?","options":[{"label":"A","text":"ប្រើកុងដូម (ស្រោមអនាម័យ)"},{"label":"B","text":"ជៀសវាងការផ្លាស់ប្តូរគូស្នេហ៍ញឹកញាប់"},{"label":"C","text":"ធ្វើតេស្ត STIs ឱ្យបានទៀងទាត់"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":67,"topic":"Trichomonas vaginalis","question":"តើTrichomonas នៅប្រដាប់បន្តពូជឆ្លងតាមរយ:អ្វី ?","options":[{"label":"A","text":"ការរួមភេទ"},{"label":"B","text":"ការបញ្ចូលឈាម"},{"label":"C","text":"ប្រើប្រាស់បង្កន់រួម"},{"label":"D","text":"តាមទឹកមាត់"}],"answer":0,"type":"mcq"},{"id":68,"topic":"Trichomonas vaginalis","question":"Trichomonas ជា Parasite ស្ថិតនៅក្រុម :","options":[{"label":"A","text":"Nématodes"},{"label":"B","text":"Protozoaires"},{"label":"C","text":"Cestodes"},{"label":"D","text":"Trématodes"}],"answer":1,"type":"mcq"},{"id":74,"topic":"Toxoplasma gondii","question":"តើ *Toxoplasma gondii* ជាប្រភេទមេរោគអ្វី?","options":[{"label":"A","text":"បាក់តេរី"},{"label":"B","text":"វីរុស"},{"label":"C","text":"Parasite (ក្នុងក្រុម Protozoan) *"},{"label":"D","text":"ផ្សិត"}],"answer":2,"type":"mcq"},{"id":75,"topic":"Toxoplasma gondii","question":"តើអ្វីជាដំណើរឆ្លងចម្បងនៃ *T. gondii* ទៅមនុស្ស?","options":[{"label":"A","text":"ការហប់"},{"label":"B","text":"ការបរិភោគសាច់មិនស្អាត ឬពងឆ្កែឆ្កែ"},{"label":"C","text":"ការប៉ះពាល់ស្បែក"},{"label":"D","text":"ការស្រូបយកទឹក"}],"answer":1,"type":"mcq"},{"id":76,"topic":"Toxoplasma gondii","question":"ជំងឺ Toxoplasmosis អាចបណ្តាលឱ្យមានរោគសញ្ញាធ្ងន់ធ្ងរបំផុតក្នុងក្រុមណា?","options":[{"label":"A","text":"មនុស្សពេញវ័យដែលមានសុខភាពល្អ"},{"label":"B","text":"ទារកក្នុងផ្ទៃមាតា និងមនុស្សមានភាពស្ពឹកស្រពន់ទន់ខ្សោយដោយជំងឺរ៉ាំរ៉ៃ"},{"label":"C","text":"កុមារអាយុ 5-10 ឆ្នាំ"},{"label":"D","text":"សត្វចិញ្ចឹម"}],"answer":1,"type":"mcq"},{"id":77,"topic":"Toxoplasma gondii","question":"រោគសញ្ញាទូទៅនៃជំងឺ Toxoplasmosis រួមមាន៖","options":[{"label":"A","text":"ក្តៅខ្លួន និងហៀរញើសយប់"},{"label":"B","text":"អស់កម្លាំង ហើយមានការហើមកូនកណ្តុលនៃក្លៀក (Lymphadenopathy)"},{"label":"C","text":"ស្នាមពកលើស្បែក"},{"label":"D","text":"ឈឺពោះខ្លាំង"}],"answer":1,"type":"mcq"},{"id":78,"topic":"Toxoplasma gondii","question":"ការឆ្លង *Toxoplasmosis. gondii* អាចបណ្តាលឱ្យមានបញ្ហាធ្ងន់ធ្ងរលើសរីរាង្គណា?","options":[{"label":"A","text":"ថ្លើម"},{"label":"B","text":"ខួរក្បាល និងភ្នែក"},{"label":"C","text":"បេះដូង"},{"label":"D","text":"សួត"}],"answer":1,"type":"mcq"},{"id":79,"topic":"Toxoplasma gondii","question":"តើវិធីសាកសួរណាមួយដែលត្រូវបានប្រើដើម្បីធ្វើរោគវិនិច្ឆ័យ Toxoplasmosis?","options":[{"label":"A","text":"ការវាស់អង្គធាតុប្រឆាំង (Serology)"},{"label":"B","text":"X-ray"},{"label":"C","text":"ការវាស់សំពាធឈាម"},{"label":"D","text":"ការត្រួតពិនិត្យស្បែក"}],"answer":0,"type":"mcq"},{"id":80,"topic":"Toxoplasma gondii","question":"ថ្នាំដែលអាចព្យាបាល Toxoplasmosis រួមមាន៖","options":[{"label":"A","text":"Penicillin"},{"label":"B","text":"Pyrimethamine + Sulfadiazine"},{"label":"C","text":"Paracetamol"},{"label":"D","text":"Ibuprofen"}],"answer":1,"type":"mcq"},{"id":81,"topic":"Toxoplasma gondii","question":"តើស្ត្រីមានផ្ទៃពោះគួរជៀសវាងអ្វីដើម្បីកាត់បន្ថយហានិភ័យនៃការឆ្លង Toxoplasmosis. Gondii ?","options":[{"label":"A","text":"ការហាត់ប្រាណ"},{"label":"B","text":"ការប៉ះឧច្ចារសារពីឆ្កែឆ្កែ.ឆ្មា និងសាច់មិនស្អាត"},{"label":"C","text":"ការទទួលទានដំណាំស្លឹកខ្ចី"},{"label":"D","text":"ការដេកលក់យូរ"}],"answer":1,"type":"mcq"},{"id":82,"topic":"Toxoplasma gondii","question":"តើអ្វីជាវិធីល្អបំផុតក្នុងការបង្ការ Toxoplasmosis?","options":[{"label":"A","text":"ពាក់ម៉ាស"},{"label":"B","text":"ចំអិនសាច់ឲ្យបានល្អ និងជៀសវាងការប៉ះឧច្ចារសារឆ្កែឆ្កែ ឆ្មា"},{"label":"C","text":"ផឹកទឹកច្រើន"},{"label":"D","text":"ជក់បារី"}],"answer":1,"type":"mcq"},{"id":83,"topic":"Toxoplasma gondii","question":"តើ *Toxoplasmosis. gondii* អាចឆ្លងពីមាតាទៅទារកតាមរយៈ៖","options":[{"label":"A","text":"ទឹកដោះម្តាយ"},{"label":"B","text":"រយៈភ្នាល (Placenta)"},{"label":"C","text":"ការអោយទារកស្រូបយកខ្យល់"},{"label":"D","text":"ការប៉ះស្បែក"}],"answer":1,"type":"mcq"},{"id":84,"topic":"Toxoplasma gondii","question":"រោគសញ្ញានៃ Congenital Toxoplasmosis អាចរួមមាន៖","options":[{"label":"A","text":"ភ្នែកខូច (Chorioretinitis) និងខួរក្បាលលូតលាស់មិនបានល្អ"},{"label":"B","text":"ស្បែកក្រហម"},{"label":"C","text":"ការហើមជើង"}],"answer":0,"type":"mcq"},{"id":85,"topic":"Toxoplasma gondii","question":"តើ *Toxoplasma gondii* ជាប្រភេទអ្វី?","options":[{"label":"A","text":"បាក់តេរី"},{"label":"B","text":"វីរុស"},{"label":"C","text":"ប៉ារ៉ាស៊ីត (ក្នុងក្រុម Protozoan)"},{"label":"D","text":"ផ្សិត"}],"answer":2,"type":"mcq"},{"id":86,"topic":"Toxoplasma gondii","question":"តើសត្វណាជាម៉ាត់ចម្បងនៃ * Toxoplasma. gondii*?","options":[{"label":"A","text":"គោ"},{"label":"B","text":"ឆ្កែឆ្កែ . ឆ្មា"},{"label":"C","text":"មាន់"},{"label":"D","text":"ជ្រូក"}],"answer":1,"type":"mcq"},{"id":87,"topic":"Toxoplasma gondii","question":"មនុស្សអាចឆ្លង *Toxoplasmosis. gondii* តាមរយៈវិធីណា?","options":[{"label":"A","text":"ការហប់"},{"label":"B","text":"បរិភោគសាច់មិនស្អាត ឬឧច្ចារសារឆ្កែឆ្កែ . ឆ្មា"},{"label":"C","text":"ការប៉ះស្បែក"},{"label":"D","text":"ទឹក"}],"answer":1,"type":"mcq"},{"id":88,"topic":"Toxoplasma gondii","question":"រោគសញ្ញាទូទៅនៃ Toxoplasmosis រួមមាន៖","options":[{"label":"A","text":"ក្តៅខ្លួន និងក្អួត"},{"label":"B","text":"ហើមកូនកណ្តុលក្រោមក្លៀក និងអស់កម្លាំង"},{"label":"C","text":"ស្នាមពកលើដៃ"},{"label":"D","text":"ឈឺធ្មេញ"}],"answer":1,"type":"mcq"},{"id":89,"topic":"Toxoplasma gondii","question":"តើក្រុមណាដែលមានហានិភ័យខ្ពស់បំផុតក្នុងការឆ្លង Toxoplasmosis?","options":[{"label":"A","text":"មនុស្សពេញវ័យសុខភាពល្អ"},{"label":"B","text":"ស្ត្រីមានផ្ទៃពោះ និងមនុស្សភាពស្ពឹកស្រពន់ (HIV/AIDS)"},{"label":"C","text":"កុមារអាយុ ១០-១៥ ឆ្នាំ"},{"label":"D","text":"អ្នកដែលញ៉ាំបន្លែច្រើន"}],"answer":1,"type":"mcq"},{"id":90,"topic":"Toxoplasma gondii","question":"តើ *Toxoplasmosis. gondii* អាចឆ្លងពីមាតាទៅទារកតាមរយៈអ្វី?","options":[{"label":"A","text":"ទឹកដោះម្តាយ"},{"label":"B","text":"ភ្នាល (Placenta)"},{"label":"C","text":"ខ្យល់"},{"label":"D","text":"ការអោយទារកស្រូបយកទឹក"}],"answer":1,"type":"mcq"},{"id":91,"topic":"Toxoplasma gondii","question":"វិធីធ្វើរោគវិនិច្ឆ័យ Toxoplasmosis រួមមាន៖","options":[{"label":"A","text":"X-ray"},{"label":"B","text":"ការវាស់អង្គធាតុប្រឆាំង (Serology)"},{"label":"C","text":"ការត្រួតពិនិត្យស្បែក"},{"label":"D","text":"ការវាស់សំពាធឈាម"}],"answer":1,"type":"mcq"},{"id":92,"topic":"Toxoplasma gondii","question":"ថ្នាំព្យាបាល Toxoplasmosis រួមមាន៖","options":[{"label":"A","text":"Paracetamol"},{"label":"B","text":"Pyrimethamine + Sulfadiazine"},{"label":"C","text":"Ibuprofen"},{"label":"D","text":"Penicillin"}],"answer":1,"type":"mcq"},{"id":93,"topic":"Toxoplasma gondii","question":"តើអ្វីជាវិធីបង្ការ Toxoplasmosis បានល្អបំផុត?","options":[{"label":"A","text":"ពាក់ម៉ាស"},{"label":"B","text":"ចំអិនសាច់ឲ្យល្អ និងជៀសវាងការប៉ះឧច្ចារសារឆ្កែឆ្កែ ,ឆ្មា"},{"label":"C","text":"ផឹកទឹករាវច្រើន"},{"label":"D","text":"ការហាត់ប្រាណជារៀងរាល់ថ្ងៃ"}],"answer":1,"type":"mcq"},{"id":94,"topic":"Balantidium coli","question":"តើ Balantidium coli គឺជាអ្វី?","options":[{"label":"A","text":"បាក់តេរី"},{"label":"B","text":"វីរុស"},{"label":"C","text":"ប៉ារ៉ាស៊ីត (ក្រុម protozoan)"},{"label":"D","text":"ពពួកស្ពោត (helminth)"}],"answer":2,"type":"mcq"},{"id":95,"topic":"Balantidium coli","question":"តើអ្វីជារូបរាងរបស់ Balantidium coli នៅដំណាក់កាលត្រូពិក?","options":[{"label":"A","text":"រាងមូល និងមាន flagella"},{"label":"B","text":"រាងពងក្រពើ និងមាន cilia"},{"label":"C","text":"រាងវែង ដូចខ្សែ"},{"label":"D","text":"រាងមូល និងមាន pseudopodia"}],"answer":1,"type":"mcq"},{"id":96,"topic":"Balantidium coli","question":"តើមនុស្សឆ្លងជំងឺ Balantidiasis តាមរយៈអ្វី?","options":[{"label":"A","text":"ការហូបសាច់ដែលមិនស្អាត"},{"label":"B","text":"ការផឹកទឹកមានបរិសុទ្ធដ្ឋាន"},{"label":"C","text":"ការប៉ះពាល់ជាមួយ cysts តាមរយៈអាហារ ឬទឹក"},{"label":"D","text":"ការប៉ះពាល់ជាមួយឈាមអ្នកជំងឺ"}],"answer":2,"type":"mcq"},{"id":97,"topic":"Balantidium coli","question":"តើអ្វីជាកន្លែងរស់នៅធម្មតារបស់ Balantidium coli?","options":[{"label":"A","text":"ពោះវៀនតូច"},{"label":"B","text":"ពោះវៀនធំ"},{"label":"C","text":"ក្រពះ"},{"label":"D","text":"ថ្លើម"}],"answer":1,"type":"mcq"},{"id":98,"topic":"Balantidium coli","question":"តើអ្វីជាដំណាក់កាលឆ្លងរបស់ Balantidium coli?","options":[{"label":"A","text":"Trophozoite"},{"label":"B","text":"Cyst"},{"label":"C","text":"Sporozoite"},{"label":"D","text":"Oocyst"}],"answer":1,"type":"mcq"},{"id":99,"topic":"Balantidium coli","question":"តើជំងឺ Balantidiasis អាចបណ្តាលឲ្យមានអ្វីខ្លះ?","options":[{"label":"A","text":"រាគ (diarrhea)"},{"label":"B","text":"រាគមួល (dysentery)"},{"label":"C","text":"ឈឺពោះ"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":100,"topic":"Balantidium coli","question":"តើអ្នកណាជាម៉ាស៊ីនចម្បង (reservoir host) របស់ Balantidium coli?","options":[{"label":"A","text":"មនុស្ស"},{"label":"B","text":"ជ្រូក"},{"label":"C","text":"ឆ្កែ"},{"label":"D","text":"ឆ្កែចចក"}],"answer":1,"type":"mcq"},{"id":101,"topic":"Balantidium coli","question":"តើអ្វីជាវិធីព្យាបាលជំងឺ Balantidiasis?","options":[{"label":"A","text":"Metronidazole"},{"label":"B","text":"Penicillin"},{"label":"C","text":"Doxycycline"},{"label":"D","text":"Acyclovir"}],"answer":0,"type":"mcq"},{"id":102,"topic":"Balantidium coli","question":"តើការធ្វើរោគវិនិច្ឆ័យ Balantidium coli ដោយវិធីអ្វី?","options":[{"label":"A","text":"ការពិនិត្យឧច្ចារដ្ឋាន (stool examination)"},{"label":"B","text":"ការវិភាគឈាម"},{"label":"C","text":"X-ray"},{"label":"D","text":"MRI"}],"answer":0,"type":"mcq"},{"id":103,"topic":"Balantidium coli","question":"តើ Balantidium coli អាចរស់នៅក្នុងបរិស្ថានក្រៅមនុស្សបានយូរដោយអង្គធាតុណា?","options":[{"label":"A","text":"Trophozoite"},{"label":"B","text":"Cyst"},{"label":"C","text":"Sporozoite"},{"label":"D","text":"Merozoite"}],"answer":1,"type":"mcq"},{"id":104,"topic":"Balantidium coli","question":"តើអ្វីជាកត្តាប្រឈមនៃការឆ្លង Balantidium coli?","options":[{"label":"A","text":"អនាម័យមិនល្អ"},{"label":"B","text":"ការប៉ះពាល់ជាមួយជ្រូក"},{"label":"C","text":"ការប្រើប្រាស់ទឹកមិនស្អាត"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":105,"topic":"Balantidium coli","question":"តើដំណាក់កាល trophozoite របស់ Balantidium coli អាចធ្វើអ្វី?","options":[{"label":"A","text":"បង្កើត cysts"},{"label":"B","text":"ចូលក្នុងឈាម"},{"label":"C","text":"ចល័តដោយ cilia"},{"label":"D","text":"បង្កើត spores"}],"answer":2,"type":"mcq"},{"id":106,"topic":"Balantidium coli","question":"តើជំងឺ Balantidiasis ត្រូវបានចាត់ទុកជាជំងឺអ្វី?","options":[{"label":"A","text":"ជំងឺឆ្លងតាមខ្យល់"},{"label":"B","text":"ជំងឺឆ្លងតាមអាហារ និងទឹក"},{"label":"C","text":"ជំងឺឆ្លងតាមសាច់ដុំ"},{"label":"D","text":"ជំងឺឆ្លងតាមស្នាមខ្ទុះ"}],"answer":1,"type":"mcq"},{"id":107,"topic":"Balantidium coli","question":"តើការឆ្លង Balantidium coli ភាគច្រើនកើតឡើងនៅតំបន់ណា?","options":[{"label":"A","text":"តំបន់ត្រូពិក"},{"label":"B","text":"តំបន់ក្តៅ"},{"label":"C","text":"តំបន់អាកាសធាតុត្រជាក់"},{"label":"D","text":"តំបន់វាលខ្សាច់"}],"answer":0,"type":"mcq"},{"id":108,"topic":"Balantidium coli","question":"តើរោគសញ្ញាអ្វីដែលអាចកើតពីការឆ្លង Balantidium coli?","options":[{"label":"A","text":"រាគមួលហើយមានឈាម"},{"label":"B","text":"ការហើមពោះ"},{"label":"C","text":"ការក្អួត"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":109,"topic":"Balantidium coli","question":"តើការការពារការឆ្លង Balantidium coli មានអ្វីខ្លះ?","options":[{"label":"A","text":"លាងដៃឱ្យបានប្រសើរ"},{"label":"B","text":"ជៀសវាងការប្រើប្រាស់ទឹកមិនស្អាត"},{"label":"C","text":"ចម្អិនអាហារឱ្យបានល្អ"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":110,"topic":"Balantidium coli","question":"តើ Balantidium coli អាចរស់នៅក្នុងបរិស្ថានដែលមានអុកស៊ីសែនខ្ពស់បានទេ?","options":[{"label":"A","text":"បាទ"},{"label":"B","text":"ទេ"}],"answer":0,"type":"mcq"},{"id":111,"topic":"Balantidium coli","question":"តើការឆ្លង Balantidium coli អាចបណ្តាលឲ្យមានអ្វីធ្ងន់ធ្ងរ?","options":[{"label":"A","text":"ពោះវៀនធំហើម"},{"label":"B","text":"ពោះវៀនធំឆ្លង"},{"label":"C","text":"ពោះវៀនធំរលាក"},{"label":"D","text":"ទាំងអស់ខាងលើ"}],"answer":3,"type":"mcq"},{"id":112,"topic":"Balantidium coli","question":"តើអ្វីជាវិធីសាកសួរដើម្បីរកឃើញ Balantidium coli?","options":[{"label":"A","text":"ការពិនិត្យសំណាញ់ឧច្ចារដ្ឋាន(យកលាមកទៅពិនិត្យ)"},{"label":"B","text":"ការពិនិត្យសំណាញ់ឈាម"},{"label":"C","text":"ការពិនិត្យអ៊ុលត្រាសាវ៉ុង (ultrasound)"},{"label":"D","text":"ការពិនិត្យ X-ray"}],"answer":0,"type":"mcq"},{"id":113,"type":"qroc","inputType":"text","topic":"Questions QROC : Balantidiose","question":"Balantidiose គឺជាParasite ដែលស្ថិតក្នុងក្រុម :","placeholder":"Write your answer here…","answerLines":["Protozoaire"],"exactAccepted":["protozoaire","protozoaires","protozoan","protozoa"]},{"id":114,"type":"qroc","inputType":"textarea","topic":"Questions QROC : Balantidiose","question":"Les Syntomes de balandiose :","placeholder":"Write the symptoms of balantidiasis…","answerLines":["Parfois asymptomatique","Troubles intestinaux , puis d'un syndrôme dysentérique avec diarrhées , des hémorragies , et du mucus dans les selles"],"keyPoints":[{"label":"Parfois asymptomatique","terms":["asymptomatique","asymptomatic","គ្មានរោគសញ្ញា"]},{"label":"Troubles intestinaux","terms":["troubles intestinaux","trouble intestinal","intestin","intestinal","ពោះវៀន"]},{"label":"Syndrome dysentérique","terms":["dysenterique","dysenterie","dysentery","រាគមួល"]},{"label":"Diarrhées","terms":["diarrhee","diarrhees","diarrhea","រាគ"]},{"label":"Hémorragies","terms":["hemorragie","hemorragies","hemorrhage","sang","ឈាម"]},{"label":"Mucus dans les selles","terms":["mucus","selles","លាមក"]}],"minMatches":4},{"id":115,"type":"qroc","inputType":"textarea","topic":"Questions QROC : Balantidiose","question":"La définition de balantidiose :","placeholder":"Write the definition of balantidiasis…","answerLines":["La définition de balantidiose est une maladie infectieure à un parasite ( protozoaire cilié) responsable d'une infection intestinale, habituellemente dans d'élevage(ការចិញ្ចឹមសត្វ).de porcs( ជ្រូក ) .ស្វា .កណ្តុរ ។"],"keyPoints":[{"label":"Parasite / protozoaire cilié","terms":["protozoaire cilie","protozoaire","cilie","ciliate","parasite"]},{"label":"Infection intestinale","terms":["infection intestinale","intestinale","intestinal","ពោះវៀន"]},{"label":"Élevage / porcs (ជ្រូក)","terms":["elevage","ការចិញ្ចឹមសត្វ","porc","porcs","pig","ជ្រូក"]},{"label":"ស្វា / កណ្តុរ","terms":["ស្វា","កណ្តុរ","singe","singes","rat","rats","rongeur"]}],"minMatches":3},{"id":116,"type":"qroc","inputType":"textarea","topic":"Questions QROC : Balantidiose","question":"les complication post balantidiose :","placeholder":"List the complications…","answerLines":["Appendicite , Péritonite , Entérocolite"],"keyPoints":[{"label":"Appendicite","terms":["appendicite","appendicitis"]},{"label":"Péritonite","terms":["peritonite","peritonitis"]},{"label":"Entérocolite","terms":["enterocolite","enterocolitis"]}],"minMatches":3},{"id":117,"type":"qroc","inputType":"textarea","topic":"Questions QROC : Balantidiose","question":"evolution de balantidiose :","placeholder":"Describe the evolution of balantidiasis…","answerLines":["Non traitée la maladie devenir chronique","Une anémie hypochrome macrocytaire est le plus souvent grave"],"keyPoints":[{"label":"Non traitée → devient chronique","terms":["chronique","chronic","រ៉ាំរ៉ៃ"]},{"label":"Anémie","terms":["anemie","anemia","ខ្វះឈាម"]},{"label":"Hypochrome macrocytaire","terms":["hypochrome","macrocytaire","macrocytic"]},{"label":"Le plus souvent grave","terms":["grave","severe","ធ្ងន់ធ្ងរ"]}],"minMatches":3},{"id":118,"topic":"Taenia saginata","question":"Taenia ជាព្រូនសំប៉ែតស្ថិតនៅក្រុម :","options":[{"label":"A","text":"Nématodes"},{"label":"B","text":"Trématodes"},{"label":"C","text":"Cestodes"},{"label":"D","text":"Sporozoaires"}],"answer":2,"type":"mcq"},{"id":119,"topic":"Taenia saginata","question":"Taenia Saginata ចែកចេញជា3ចំណែកគឺ :","options":[{"label":"A","text":"ក្បាល ពោះ និងកន្ទុយរបស់តេញ្ញា"},{"label":"B","text":"ក្បាល កររបស់វា និងខ្លួនប្រាណរបស់តេញ្ញា"},{"label":"C","text":"ក្បាល ពោះដែលមានប្រដាប់បន្តពូជ និងផ្នែកកន្ទុយ"},{"label":"D","text":"ក្បាល ពោះដែលមានកង់ៗ និងផ្នែកកន្ទុយរបស់វា"}],"answer":1,"type":"mcq"},{"id":120,"topic":"Taenia saginata","question":"នៅនឹងក្បាលឬ Scolex របស់Taenia Saginata ប្រកបដោយសរីរាង្គភ្ជាប់ចំនូន :","options":[{"label":"A","text":"6"},{"label":"B","text":"2"},{"label":"C","text":"4"},{"label":"D","text":"8"}],"answer":2,"type":"mcq"},{"id":121,"topic":"Taenia saginata","question":"Scolex របស់Taenia Saginata មានVentouseសម្រាប់ :","options":[{"label":"A","text":"ភ្ជាប់ខ្លួនTaenia វា នឹងMuqueuse នៃពោះវៀន"},{"label":"B","text":"ភ្ជាប់ខ្លួន Taenia វា នឹងពោះវៀនធំ"},{"label":"C","text":"ភ្ជាប់ខ្លួន Taenia វា នឹងពោះវៀនតូច"},{"label":"D","text":"ភ្ជាប់ខ្លូន Taenia វា នឹងDuodénum"}],"answer":0,"type":"mcq"},{"id":122,"topic":"Taenia saginata","question":"ផ្នែកពោះរបស់Taenia Saginata ផ្សំឡើងដោយAnneaux ប្រហែលប៉ុន្មាន ?","options":[{"label":"A","text":"1000 កង់"},{"label":"B","text":"1500 កង់"},{"label":"C","text":"2០០០ កង់"},{"label":"D","text":"3០០០ កង់"}],"answer":2,"type":"mcq"},{"id":123,"topic":"Taenia saginata","question":"Taenia Saginata គឺជាដង្កូវមួយដែលមានប្រវែង :","options":[{"label":"A","text":"2cm ទៅ 3 cm"},{"label":"B","text":"5cm ទៅ 7cm"},{"label":"C","text":"1cm ទៅ 2cm"},{"label":"D","text":"4m ទៅ 12m"}],"answer":3,"type":"mcq"},{"id":124,"topic":"Taenia saginata","question":"កង់ចុងក្រោយនៃ Chine របស់Taeniaគោ គឺជាកង់ឬAnneauxដែលផ្ទុកពងជាEmbryophore ហើយក៍ជាកង់ត្រៀមផ្តាច់ខ្លួនមានប្រវែងបណ្តោយ :","options":[{"label":"A","text":"1cm ទៅ 2 cm"},{"label":"B","text":"10 cm"},{"label":"C","text":"20 cm"},{"label":"D","text":"1 m"}],"answer":0,"type":"mcq"},{"id":125,"topic":"Taenia saginata","question":"Anneaux របស់Taenia គោ ត្រូវបានផ្តាច់នៅផ្នែកណានៃTaeniaនិងនៅពេលណា ?","options":[{"label":"A","text":"នៅផ្នែកពោះនៃTaeniaពេលវាពង"},{"label":"B","text":"នៅផ្នែកចុងក្រោយនៃTaeniaពេលវាពង"},{"label":"C","text":"នៅផ្នែកចុងក្រោយនៃTaeniaពេលវាទុំ"},{"label":"D","text":"នៅផ្នែកចុងក្រោយនៃតេញ្ញាពេលដោយញីឈ្មោល"}],"answer":2,"type":"mcq"},{"id":126,"topic":"Taenia saginata","question":"Taenia Saginata ត្រូវបានចំលងមកមនុស្សតាមការបរិភោគសាច់គោដែលចំអិនមិនបានត្រឹមត្រូវ ក្រោមទំរង់អ្វី ?","options":[{"label":"A","text":"ជាដង្កូវករកូន"},{"label":"B","text":"ជាដង្កូវ Rhabditoide"},{"label":"C","text":"ជាដង្កូវ Cysticerque"},{"label":"D","text":"ជាដង្កូវStrongyloide"}],"answer":2,"type":"mcq"}];
+
+    const TOPICS = [];
+    const topicMap = new Map();
+    for (const q of QUESTIONS) {
+      if (!topicMap.has(q.topic)) {
+        const entry = { name: q.topic, count: 0, ids: [], isQroc: q.type === 'qroc' };
+        topicMap.set(q.topic, entry);
+        TOPICS.push(entry);
+      }
+      const t = topicMap.get(q.topic);
+      t.count += 1;
+      t.ids.push(q.id);
+    }
+
+    const state = {
+      answers: {},
+      qrocOverrides: {},
+      submitted: false,
+      activeTopic: 'all',
+      reviewFilter: 'all',
+      showValidation: false,
+      mobileFiltersOpen: false,
+    };
+
+    const el = {
+      themeToggleBtn: document.getElementById('theme-toggle-btn'),
+      topicBar: document.getElementById('topic-bar'),
+      toggleFiltersBtn: document.getElementById('toggle-filters-btn'),
+      headerCounter: document.getElementById('header-counter'),
+      progressFill: document.getElementById('progress-fill'),
+      introBanner: document.getElementById('intro-banner'),
+      resultsSection: document.getElementById('results-section'),
+      scoreRing: document.getElementById('score-ring'),
+      scorePct: document.getElementById('score-pct'),
+      scoreFraction: document.getElementById('score-fraction'),
+      statCorrect: document.getElementById('stat-correct'),
+      statWrong: document.getElementById('stat-wrong'),
+      topicBreakdown: document.getElementById('topic-breakdown'),
+      validationBanner: document.getElementById('validation-banner'),
+      validationText: document.getElementById('validation-text'),
+      jumpMissingBannerBtn: document.getElementById('jump-missing-banner-btn'),
+      questionsList: document.getElementById('questions-list'),
+      bottomTitle: document.getElementById('bottom-title'),
+      bottomSubtitle: document.getElementById('bottom-subtitle'),
+      submitBottomBtn: document.getElementById('submit-bottom-btn'),
+      retakeBottomBtn: document.getElementById('retake-bottom-btn'),
+      retakeTopBtn: document.getElementById('retake-top-btn'),
+      footerStatus: document.getElementById('footer-status'),
+      jumpUnansweredBtn: document.getElementById('jump-unanswered-btn'),
+      jumpUnansweredMobileBtn: document.getElementById('jump-unanswered-mobile-btn'),
+      submitFooterBtn: document.getElementById('submit-footer-btn'),
+      retakeFooterBtn: document.getElementById('retake-footer-btn'),
+    };
+
+    // Theme toggle with localStorage persistence
+    (function initTheme() {
+      const saved = localStorage.getItem('pcem1-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      el.themeToggleBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDarkNow = cur === 'dark' || (!cur && prefersDark);
+        const next = isDarkNow ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('pcem1-theme', next);
+      });
+    })();
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRichText(raw) {
+      let s = String(raw).trim();
+      if ((s.match(/\*/g) || []).length % 2 !== 0 && s.endsWith('*')) {
+        s = s.slice(0, -1).trim();
+      }
+      const escaped = escapeHtml(s);
+      return escaped.replace(/\*\s*([^*]+?)\s*\*/g, '<em>$1</em>');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[.,;:!?()[\]{}"'`\-–—/។]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isQuestionAnswered(q) {
+      const val = state.answers[q.id];
+      if (q.type === 'qroc') return typeof val === 'string' && val.trim().length > 0;
+      return val !== undefined;
+    }
+
+    function evaluateQroc(q) {
+      const norm = normalizeText(state.answers[q.id] || '');
+      if (q.exactAccepted) {
+        const extraKhmer = q.id === 113 ? ['ប្រូតូសូអ៊ែរ', 'ប្រូតូសូអែរ'] : [];
+        const accepted = [...q.exactAccepted, ...extraKhmer].map(normalizeText);
+        const autoCorrect = accepted.includes(norm);
+        const finalCorrect = state.qrocOverrides[q.id] !== undefined ? state.qrocOverrides[q.id] : autoCorrect;
+        return { autoCorrect, finalCorrect, keyPointResults: [] };
+      }
+      const keyPointResults = (q.keyPoints || []).map((kp) => ({
+        label: kp.label,
+        matched: kp.terms.some((term) => norm.includes(normalizeText(term))),
+      }));
+      const matchedCount = keyPointResults.filter((r) => r.matched).length;
+      const autoCorrect = matchedCount >= (q.minMatches || keyPointResults.length);
+      const finalCorrect = state.qrocOverrides[q.id] !== undefined ? state.qrocOverrides[q.id] : autoCorrect;
+      return { autoCorrect, finalCorrect, keyPointResults, matchedCount };
+    }
+
+    function isQuestionCorrect(q) {
+      return q.type === 'qroc' ? evaluateQroc(q).finalCorrect : state.answers[q.id] === q.answer;
+    }
+
+    function getAnsweredCount() {
+      return QUESTIONS.reduce((acc, q) => acc + (isQuestionAnswered(q) ? 1 : 0), 0);
+    }
+
+    function getUnansweredQuestions() {
+      return QUESTIONS.filter((q) => !isQuestionAnswered(q));
+    }
+
+    function getScoreSummary() {
+      let correct = 0;
+      let wrong = 0;
+      const byTopic = new Map();
+      for (const t of TOPICS) byTopic.set(t.name, { name: t.name, correct: 0, total: t.count });
+      for (const q of QUESTIONS) {
+        const tb = byTopic.get(q.topic);
+        if (isQuestionCorrect(q)) { correct += 1; tb.correct += 1; }
+        else wrong += 1;
+      }
+      return {
+        correct,
+        wrong,
+        total: QUESTIONS.length,
+        pct: Math.round((correct / QUESTIONS.length) * 100),
+        topics: Array.from(byTopic.values()),
+      };
+    }
+
+    function getVisibleQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.activeTopic !== 'all' && q.topic !== state.activeTopic) return false;
+        if (state.submitted && state.reviewFilter !== 'all') {
+          const ok = isQuestionCorrect(q);
+          if (state.reviewFilter === 'correct' && !ok) return false;
+          if (state.reviewFilter === 'wrong' && ok) return false;
+        }
+        return true;
+      });
+    }
+
+    function shortTopicName(name) {
+      if (name.includes('គ្រុនចាញ់')) return 'Plasmodium';
+      if (name.startsWith('Questions QROC')) return 'QROC: Balantidiose';
+      return name;
+    }
+
+    function renderTopicBar() {
+      const answeredByTopic = new Map();
+      for (const t of TOPICS) answeredByTopic.set(t.name, 0);
+      for (const q of QUESTIONS) {
+        if (isQuestionAnswered(q)) answeredByTopic.set(q.topic, answeredByTopic.get(q.topic) + 1);
+      }
+      const items = [
+        { key: 'all', label: `All (${QUESTIONS.length})` },
+        ...TOPICS.map((t) => ({
+          key: t.name,
+          label: `${shortTopicName(t.name)} (${state.submitted ? t.count : `${answeredByTopic.get(t.name)}/${t.count}`})`,
+        })),
+      ];
+      el.topicBar.innerHTML = items.map((item) => {
+        const active = state.activeTopic === item.key ? 'active' : '';
+        return `<button type="button" data-topic="${escapeHtml(item.key)}" class="topic-pill ${active}">${escapeHtml(item.label)}</button>`;
+      }).join('');
+      el.topicBar.querySelectorAll('.topic-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTopic = btn.getAttribute('data-topic');
+          renderTopicBar();
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function updateProgressUI() {
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const remaining = total - answered;
+      const pct = Math.round((answered / total) * 100);
+
+      if (!state.submitted) {
+        el.headerCounter.textContent = `${answered} / ${total}`;
+        el.progressFill.style.width = `${pct}%`;
+        el.progressFill.style.backgroundColor = answered === total ? 'var(--success)' : 'var(--primary)';
+        el.footerStatus.textContent = remaining === 0 ? `All ${total} answered!` : `${answered} / ${total} answered`;
+        el.submitFooterBtn.textContent = remaining === 0 ? 'Submit Quiz' : `Submit (${remaining} left)`;
+        el.submitFooterBtn.style.opacity = remaining === 0 ? '1' : '0.84';
+        el.submitBottomBtn.textContent = remaining === 0 ? 'Submit Quiz' : `Submit (${remaining} unanswered)`;
+        el.bottomTitle.textContent = remaining === 0 ? 'Ready to see your score!' : 'Keep going!';
+        el.bottomSubtitle.textContent = remaining === 0
+          ? `All ${total} questions are answered. Click Submit Quiz to reveal your results.`
+          : `${remaining} question${remaining === 1 ? '' : 's'} remaining before you can submit.`;
+
+        el.jumpUnansweredBtn.classList.toggle('is-visible', remaining > 0);
+        el.jumpUnansweredMobileBtn.classList.toggle('hidden', remaining === 0);
+
+        if (state.showValidation && remaining > 0) {
+          el.validationBanner.classList.remove('hidden');
+          el.validationText.textContent = `Please answer all remaining questions (${remaining} left) before submitting.`;
+        } else {
+          el.validationBanner.classList.add('hidden');
+        }
+      } else {
+        const s = getScoreSummary();
+        el.headerCounter.textContent = `${s.correct} / ${s.total} (${s.pct}%)`;
+        el.progressFill.style.width = `${s.pct}%`;
+        el.progressFill.style.backgroundColor = s.pct >= 70 ? 'var(--success)' : (s.pct >= 50 ? 'var(--warning)' : 'var(--error)');
+        el.footerStatus.textContent = `Score: ${s.correct} / ${s.total} (${s.pct}%)`;
+        el.validationBanner.classList.add('hidden');
+        el.jumpUnansweredBtn.classList.remove('is-visible');
+        el.jumpUnansweredMobileBtn.classList.add('hidden');
+        el.bottomTitle.textContent = `Final Score: ${s.correct} / ${s.total} (${s.pct}%)`;
+        el.bottomSubtitle.textContent = 'Want to practice again? Retake to clear all selections and written answers.';
+      }
+
+      el.introBanner.classList.toggle('hidden', state.submitted);
+      el.resultsSection.classList.toggle('hidden', !state.submitted);
+      el.submitBottomBtn.classList.toggle('hidden', state.submitted);
+      el.retakeBottomBtn.classList.toggle('hidden', !state.submitted);
+      el.submitFooterBtn.classList.toggle('hidden', state.submitted);
+      el.retakeFooterBtn.classList.toggle('hidden', !state.submitted);
+    }
+
+    function renderResultsSummary() {
+      if (!state.submitted) return;
+      const s = getScoreSummary();
+      const circumference = 2 * Math.PI * 42;
+      el.scoreRing.setAttribute('stroke-dashoffset', (circumference * (1 - s.pct / 100)).toFixed(2));
+      el.scoreRing.setAttribute('stroke', s.pct >= 70 ? 'var(--success)' : (s.pct >= 50 ? 'var(--warning)' : 'var(--error)'));
+      el.scorePct.textContent = `${s.pct}%`;
+      el.scoreFraction.textContent = `${s.correct} / ${s.total}`;
+      el.statCorrect.textContent = `✓ ${s.correct} Correct`;
+      el.statWrong.textContent = `✕ ${s.wrong} Wrong`;
+
+      el.topicBreakdown.innerHTML = s.topics.map((t) => {
+        const tp = Math.round((t.correct / t.total) * 100);
+        const barColor = tp >= 70 ? 'var(--success)' : (tp >= 50 ? 'var(--warning)' : 'var(--error)');
+        return `
+          <div class="topic-stat-card">
+            <div class="topic-stat-row">
+              <span class="topic-stat-name">${escapeHtml(t.name)}</span>
+              <span class="topic-stat-val">${t.correct}/${t.total} (${tp}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${tp}%;background-color:${barColor};"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        const f = btn.getAttribute('data-review-filter');
+        if (f === 'all') btn.textContent = `All (${s.total})`;
+        if (f === 'wrong') btn.textContent = `Wrong (${s.wrong})`;
+        if (f === 'correct') btn.textContent = `Correct (${s.correct})`;
+        btn.classList.toggle('active', state.reviewFilter === f);
+      });
+    }
+
+    function buildMcqCardHtml(q) {
+      const selected = state.answers[q.id];
+      const isAnswered = selected !== undefined;
+      const isCorrect = state.submitted && selected === q.answer;
+      const isWrong = state.submitted && selected !== q.answer;
+      const warn = state.showValidation && !state.submitted && !isAnswered;
+
+      const cardCls = `q-card ${isCorrect ? 'is-correct' : isWrong ? 'is-wrong' : warn ? 'is-warn' : ''}`;
+      let badge = '';
+      if (isCorrect) badge = `<span class="badge badge-success">✓ Correct</span>`;
+      else if (isWrong) badge = `<span class="badge badge-error">✕ Incorrect</span>`;
+      else if (warn) badge = `<span class="badge badge-warn">Unanswered</span>`;
+      else if (isAnswered) badge = `<span class="badge badge-primary">Answered</span>`;
+
+      const optsHtml = q.options.map((opt, idx) => {
+        const isSelected = selected === idx;
+        const isRight = idx === q.answer;
+        let cls = 'opt-label';
+        let mark = '';
+        if (!state.submitted) {
+          if (isSelected) cls += ' is-selected';
+        } else {
+          cls += ' is-locked';
+          if (isRight) {
+            cls += ' is-right';
+            mark = `<span class="opt-mark" style="color:var(--success);">✓</span>`;
+          } else if (isSelected) {
+            cls += ' is-picked-wrong';
+            mark = `<span class="opt-mark" style="color:var(--error);">✕</span>`;
+          } else {
+            cls += ' is-dim';
+          }
+        }
+        return `
+          <label class="${cls}">
+            <input type="radio" name="q-${q.id}" value="${idx}" class="sr-only" ${isSelected ? 'checked' : ''} ${state.submitted ? 'disabled' : ''} data-qid="${q.id}" data-oidx="${idx}" />
+            <span class="opt-circle">${escapeHtml(opt.label)}</span>
+            <span class="opt-text">${formatRichText(opt.text)}</span>
+            ${mark}
+          </label>`;
+      }).join('');
+
+      let feedback = '';
+      if (isWrong) {
+        const c = q.options[q.answer];
+        feedback = `
+          <div class="feedback-box">
+            <div><strong style="color:var(--success);">Correct answer:</strong> <span>${escapeHtml(c.label)}) ${formatRichText(c.text)}</span></div>
+            ${q.note ? `<div class="feedback-note">Note: ${escapeHtml(q.note)}</div>` : ''}
+          </div>`;
+      } else if (isCorrect && q.note) {
+        feedback = `<div class="note-box">Note: ${escapeHtml(q.note)}</div>`;
+      }
+
+      return `
+        <article id="card-q-${q.id}" data-qid="${q.id}" class="${cardCls}">
+          <div class="q-meta">
+            <div class="q-meta-left">
+              <span class="badge badge-neutral">Q${q.id}</span>
+              <span class="q-topic">${escapeHtml(q.topic)}</span>
+            </div>
+            <div id="badge-q-${q.id}">${badge}</div>
+          </div>
+          <h3 class="q-title">${formatRichText(q.question)}</h3>
+          <div class="options-grid" role="radiogroup" aria-label="Question ${q.id}">${optsHtml}</div>
+          ${feedback}
+        </article>`;
+    }
+
+    function buildQrocCardHtml(q) {
+      const val = typeof state.answers[q.id] === 'string' ? state.answers[q.id] : '';
+      const isAnswered = val.trim().length > 0;
+      const evalRes = state.submitted ? evaluateQroc(q) : null;
+      const isCorrect = state.submitted && evalRes.finalCorrect;
+      const isWrong = state.submitted && !evalRes.finalCorrect;
+      const warn = state.showValidation && !state.submitted && !isAnswered;
+
+      const cardCls = `q-card ${isCorrect ? 'is-correct' : isWrong ? 'is-wrong' : warn ? 'is-warn' : ''}`;
+      let badge = '';
+      if (isCorrect) badge = `<span class="badge badge-success">✓ Correct</span>`;
+      else if (isWrong) badge = `<span class="badge badge-error">✕ Incorrect</span>`;
+      else if (warn) badge = `<span class="badge badge-warn">Unanswered</span>`;
+      else if (isAnswered) badge = `<span class="badge badge-primary">Answered</span>`;
+      else badge = `<span class="badge badge-neutral">Written</span>`;
+
+      const field = q.inputType === 'text'
+        ? `<input type="text" id="qroc-input-${q.id}" data-qid="${q.id}" value="${escapeHtml(val)}" placeholder="${escapeHtml(q.placeholder || 'Write your answer…')}" ${state.submitted ? 'disabled' : ''} autocomplete="off" class="qroc-input" />`
+        : `<textarea id="qroc-input-${q.id}" data-qid="${q.id}" rows="3" placeholder="${escapeHtml(q.placeholder || 'Write your answer…')}" ${state.submitted ? 'disabled' : ''} class="qroc-input">${escapeHtml(val)}</textarea>`;
+
+      let feedback = '';
+      if (state.submitted) {
+        const ansHtml = q.answerLines.length === 1
+          ? `<div style="font-weight:500;">${escapeHtml(q.answerLines[0])}</div>`
+          : `<ul class="feedback-list">${q.answerLines.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`;
+
+        const kpHtml = evalRes.keyPointResults.length > 0
+          ? `<div class="chips-row" style="margin-top:2px;">
+              <span style="width:100%;font-size:0.75rem;color:var(--muted);">Key points check (${evalRes.matchedCount}/${evalRes.keyPointResults.length} matched):</span>
+              ${evalRes.keyPointResults.map((kp) => `<span class="badge ${kp.matched ? 'badge-success' : 'badge-error'}">${kp.matched ? '✓' : '✕'} ${escapeHtml(kp.label)}</span>`).join('')}
+            </div>`
+          : '';
+
+        const override = q.keyPoints && q.keyPoints.length > 0
+          ? `<div class="override-row">
+              <span>Written answer auto-check — adjust if your wording is right:</span>
+              <button type="button" data-toggle-qroc="${q.id}" class="btn btn-secondary btn-sm qroc-override-btn">${isCorrect ? 'Mark as Incorrect' : 'Mark as Correct'}</button>
+            </div>`
+          : '';
+
+        feedback = `
+          <div class="feedback-box">
+            <div class="feedback-label">Official Answer (from document)</div>
+            ${ansHtml}
+            ${kpHtml}
+            ${override}
+          </div>`;
+      }
+
+      return `
+        <article id="card-q-${q.id}" data-qid="${q.id}" class="${cardCls}">
+          <div class="q-meta">
+            <div class="q-meta-left">
+              <span class="badge badge-neutral">Q${q.id}</span>
+              <span class="badge badge-primary">QROC</span>
+              <span class="q-topic">${escapeHtml(q.topic)}</span>
+            </div>
+            <div id="badge-q-${q.id}">${badge}</div>
+          </div>
+          <label for="qroc-input-${q.id}" class="q-title">${formatRichText(q.question)}</label>
+          <div>
+            ${field}
+            ${!state.submitted ? `<div class="qroc-hint">Type your answer in French, English, or Khmer.</div>` : ''}
+          </div>
+          ${feedback}
+        </article>`;
+    }
+
+    function renderQuestions() {
+      const visible = getVisibleQuestions();
+      if (visible.length === 0) {
+        el.questionsList.innerHTML = `<div class="empty-state"><h3>No questions match this filter</h3><p>Switch back to "All" to view every question.</p></div>`;
+        return;
+      }
+
+      let html = '';
+      let lastTopic = null;
+      for (const q of visible) {
+        if (state.activeTopic === 'all' && q.topic !== lastTopic) {
+          lastTopic = q.topic;
+          const tInfo = topicMap.get(q.topic);
+          html += `<div class="section-heading"><h2>${escapeHtml(q.topic)}</h2><span>${tInfo.isQroc ? `${tInfo.count} written answers` : `${tInfo.count} questions`}</span></div>`;
+        }
+        html += q.type === 'qroc' ? buildQrocCardHtml(q) : buildMcqCardHtml(q);
+      }
+      el.questionsList.innerHTML = html;
+
+      if (!state.submitted) {
+        el.questionsList.querySelectorAll('input[type="radio"]').forEach((inp) => {
+          inp.addEventListener('change', (e) => handleMcqSelect(Number(e.target.getAttribute('data-qid')), Number(e.target.getAttribute('data-oidx'))));
+        });
+        el.questionsList.querySelectorAll('.qroc-input').forEach((f) => {
+          f.addEventListener('input', (e) => handleQrocInput(Number(e.target.getAttribute('data-qid')), e.target.value));
+        });
+      } else {
+        el.questionsList.querySelectorAll('.qroc-override-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const qid = Number(btn.getAttribute('data-toggle-qroc'));
+            const q = QUESTIONS.find((item) => item.id === qid);
+            state.qrocOverrides[qid] = !isQuestionCorrect(q);
+            updateProgressUI();
+            renderResultsSummary();
+            renderQuestions();
+          });
+        });
+      }
+    }
+
+    function handleMcqSelect(qid, oidx) {
+      if (state.submitted) return;
+      state.answers[qid] = oidx;
+      const card = document.getElementById(`card-q-${qid}`);
+      if (card) {
+        card.classList.remove('is-warn', 'pulse-warn');
+        const badge = document.getElementById(`badge-q-${qid}`);
+        if (badge) badge.innerHTML = `<span class="badge badge-primary">Answered</span>`;
+        card.querySelectorAll('input[type="radio"]').forEach((input) => {
+          const isSelected = Number(input.getAttribute('data-oidx')) === oidx;
+          input.checked = isSelected;
+          const lbl = input.closest('label');
+          if (lbl) lbl.classList.toggle('is-selected', isSelected);
+        });
+      }
+      updateProgressUI();
+      renderTopicBar();
+    }
+
+    function handleQrocInput(qid, value) {
+      if (state.submitted) return;
+      state.answers[qid] = value;
+      const answered = value.trim().length > 0;
+      const card = document.getElementById(`card-q-${qid}`);
+      if (card) {
+        card.classList.toggle('is-warn', !answered && state.showValidation);
+        if (answered) card.classList.remove('pulse-warn');
+        const badge = document.getElementById(`badge-q-${qid}`);
+        if (badge) {
+          badge.innerHTML = answered
+            ? `<span class="badge badge-primary">Answered</span>`
+            : state.showValidation
+              ? `<span class="badge badge-warn">Unanswered</span>`
+              : `<span class="badge badge-neutral">Written</span>`;
+        }
+      }
+      updateProgressUI();
+      renderTopicBar();
+    }
+
+    function scrollToFirstUnanswered() {
+      const missing = getUnansweredQuestions();
+      if (missing.length === 0) return;
+      let target = missing.find((q) => state.activeTopic === 'all' || q.topic === state.activeTopic);
+      if (!target) {
+        target = missing[0];
+        state.activeTopic = 'all';
+        renderTopicBar();
+        renderQuestions();
+      }
+      const card = document.getElementById(`card-q-${target.id}`);
+      if (card) {
+        window.scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + window.scrollY - 120), behavior: 'smooth' });
+        card.classList.remove('pulse-warn');
+        void card.offsetWidth;
+        card.classList.add('pulse-warn');
+        if (target.type === 'qroc') {
+          const inp = document.getElementById(`qroc-input-${target.id}`);
+          if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 350);
+        }
+      }
+    }
+
+    function handleSubmit() {
+      if (state.submitted) return;
+      if (getUnansweredQuestions().length > 0) {
+        state.showValidation = true;
+        updateProgressUI();
+        renderQuestions();
+        scrollToFirstUnanswered();
+        return;
+      }
+      state.showValidation = false;
+      state.submitted = true;
+      state.reviewFilter = 'all';
+      state.activeTopic = 'all';
+      renderTopicBar();
+      updateProgressUI();
+      renderResultsSummary();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleRetake() {
+      state.answers = {};
+      state.qrocOverrides = {};
+      state.submitted = false;
+      state.showValidation = false;
+      state.activeTopic = 'all';
+      state.reviewFilter = 'all';
+      renderTopicBar();
+      updateProgressUI();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    el.toggleFiltersBtn.addEventListener('click', () => {
+      state.mobileFiltersOpen = !state.mobileFiltersOpen;
+      el.topicBar.classList.toggle('is-open', state.mobileFiltersOpen);
+      el.toggleFiltersBtn.setAttribute('aria-expanded', String(state.mobileFiltersOpen));
+    });
+
+    el.submitBottomBtn.addEventListener('click', handleSubmit);
+    el.submitFooterBtn.addEventListener('click', handleSubmit);
+    el.retakeTopBtn.addEventListener('click', handleRetake);
+    el.retakeBottomBtn.addEventListener('click', handleRetake);
+    el.retakeFooterBtn.addEventListener('click', handleRetake);
+    el.jumpUnansweredBtn.addEventListener('click', scrollToFirstUnanswered);
+    el.jumpUnansweredMobileBtn.addEventListener('click', scrollToFirstUnanswered);
+    el.jumpMissingBannerBtn.addEventListener('click', scrollToFirstUnanswered);
+
+    document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.getAttribute('data-review-filter');
+        renderResultsSummary();
+        renderQuestions();
+      });
+    });
+
+    renderTopicBar();
+    updateProgressUI();
+    renderQuestions();
+  </script>
+</body>
+</html>
